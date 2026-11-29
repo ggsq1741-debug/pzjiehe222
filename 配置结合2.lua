@@ -406,7 +406,7 @@ Tabs.wj:Code({
  Tabs.wj:Button({
      Title = "ouroborosUI最佳的方式✅",
      Callback = function()
-       loadstring(game:HttpGet("https://github.com/ggsq1741-debug/ouroborosUI/blob/main/4ji%E6%B7%B7%E6%B7%86.lua"))()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/ggsq1741-debug/ouroborosUI/refs/heads/main/4ji%E6%B7%B7%E6%B7%86.lua"))()
      end
  })
  Window:SelectTab(1)
