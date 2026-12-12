@@ -400,13 +400,13 @@ Tabs.wj:Code({
  Tabs.wj:Button({
      Title = "ObsidianUI加载可以保存配置✅",
      Callback = function()
-       loadstring(game:HttpGet("https://raw.githubusercontent.com/ggsq1741-debug/ObsidianUI/refs/heads/main/222hk2ai2n2mlgb22.lua"))()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/ggsq1741-debug/ObsidianUI/refs/heads/main/3p3ro3tec3d.lua"))()
      end
  })
  Tabs.wj:Button({
      Title = "ouroborosUI最佳的方式✅",
      Callback = function()
-       loadstring(game:HttpGet("https://raw.githubusercontent.com/ggsq1741-debug/ouroborosUI/refs/heads/main/22222o2djur2oboros_ui.lua"))()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/ggsq1741-debug/ouroborosUI/refs/heads/main/33pr333ot33ec3d.lua"))()
      end
  })
  Window:SelectTab(1)
