@@ -398,15 +398,151 @@ Tabs.wj:Code({
     Code = "此脚本售价仅为20元"
 })
  Tabs.wj:Button({
-     Title = "ObsidianUI加载可以保存配置✅",
+     Title = "ObsidianUI加载可以保存配置❌未更新",
      Callback = function()
-       loadstring(game:HttpGet("https://raw.githubusercontent.com/ggsq1741-debug/ObsidianUI/refs/heads/main/3p3ro3tec3d.lua"))()
+       local URL = "https://raw.githubusercontent.com/ggsq1741-debug/ObsidianUI/refs/heads/main/3p3ro3tec3d.lua"
+
+-- ---------- 1) 取源码：按执行器能力依次尝试 ----------
+local function fetchSource(u)
+    -- 1.a 执行器原生 request（手机注入器最稳，能绕域名/证书限制）
+    local req = (syn and syn.request)
+        or (http and http.request)
+        or http_request
+        or request
+        or (fluxus and fluxus.request)
+        or (getgenv and getgenv().request)
+    if req then
+        local ok, res = pcall(req, { Url = u, Method = "GET" })
+        if ok and type(res) == "table" then
+            local body = res.Body or res.body or res.Content or res.content
+            if type(body) == "string" and #body > 0 then
+                return body, "request"
+            end
+        end
+    end
+    -- 1.b game:HttpGet（PC/多数执行器）
+    local ok2, s2 = pcall(game.HttpGet, game, u, true)
+    if ok2 and type(s2) == "string" and #s2 > 0 and s2:sub(1, 1) ~= "<" then
+        return s2, "HttpGet"
+    end
+    -- 1.c HttpGetAsync
+    local ok3, s3 = pcall(function() return game:HttpGetAsync(u) end)
+    if ok3 and type(s3) == "string" and #s3 > 0 and s3:sub(1, 1) ~= "<" then
+        return s3, "HttpGetAsync"
+    end
+    return nil, "fail"
+end
+
+local src, via = fetchSource(URL)
+if not src or #src < 100 then
+    warn("[loader] 源码拉取失败（通道: " .. tostring(via) .. "），检查网络/代理/域名")
+    return
+end
+print("[loader] 源码获取成功，通道: " .. tostring(via) .. "，长度: " .. #src)
+
+-- 去掉可能的 BOM
+if src:sub(1, 3) == "\239\187\191" then
+    src = src:sub(4)
+end
+
+-- ---------- 2) 编译：loadstring 不行就 load ----------
+local compile = loadstring or load
+local fn, cerr = compile(src, "=ObsidianUI")
+if not fn and compile ~= load then
+    fn, cerr = load(src)
+end
+if not fn then
+    warn("[loader] 编译失败: " .. tostring(cerr))
+    return
+end
+
+-- ---------- 3) 执行 ----------
+-- 不强行 setfenv：这段混淆脚本自身会做 getfenv/getmetatable 环境校验，
+-- 换环境反而可能触发它拒绝运行。直接在当前全局环境跑。
+local ok, runerr = pcall(fn)
+if not ok then
+    warn("[loader] 运行出错: " .. tostring(runerr))
+else
+    print("[loader] 已执行完成")
+end
+
      end
  })
  Tabs.wj:Button({
      Title = "ouroborosUI最佳的方式✅",
      Callback = function()
-       loadstring(game:HttpGet("https://raw.githubusercontent.com/ggsq1741-debug/ouroborosUI/refs/heads/main/33pr333ot33ec3d.lua"))()
+       -- ============================================================
+-- 通用加载器（PC 执行器 + 手机注入器都能用）
+-- 目标：https://raw.githubusercontent.com/ggsq1741-debug/ObsidianUI/refs/heads/main/3p3ro3tec3d.lua
+-- 作用：把原来的 loadstring(game:HttpGet(url))() 换成多通道 + 兼容编译的写法
+-- ============================================================
+
+local URL = "https://raw.githubusercontent.com/ggsq1741-debug/ouroborosUI/refs/heads/main/33pr333ot33ec3d.lua"
+
+-- ---------- 1) 取源码：按执行器能力依次尝试 ----------
+local function fetchSource(u)
+    -- 1.a 执行器原生 request（手机注入器最稳，能绕域名/证书限制）
+    local req = (syn and syn.request)
+        or (http and http.request)
+        or http_request
+        or request
+        or (fluxus and fluxus.request)
+        or (getgenv and getgenv().request)
+    if req then
+        local ok, res = pcall(req, { Url = u, Method = "GET" })
+        if ok and type(res) == "table" then
+            local body = res.Body or res.body or res.Content or res.content
+            if type(body) == "string" and #body > 0 then
+                return body, "request"
+            end
+        end
+    end
+    -- 1.b game:HttpGet（PC/多数执行器）
+    local ok2, s2 = pcall(game.HttpGet, game, u, true)
+    if ok2 and type(s2) == "string" and #s2 > 0 and s2:sub(1, 1) ~= "<" then
+        return s2, "HttpGet"
+    end
+    -- 1.c HttpGetAsync
+    local ok3, s3 = pcall(function() return game:HttpGetAsync(u) end)
+    if ok3 and type(s3) == "string" and #s3 > 0 and s3:sub(1, 1) ~= "<" then
+        return s3, "HttpGetAsync"
+    end
+    return nil, "fail"
+end
+
+local src, via = fetchSource(URL)
+if not src or #src < 100 then
+    warn("[loader] 源码拉取失败（通道: " .. tostring(via) .. "），检查网络/代理/域名")
+    return
+end
+print("[loader] 源码获取成功，通道: " .. tostring(via) .. "，长度: " .. #src)
+
+-- 去掉可能的 BOM
+if src:sub(1, 3) == "\239\187\191" then
+    src = src:sub(4)
+end
+
+-- ---------- 2) 编译：loadstring 不行就 load ----------
+local compile = loadstring or load
+local fn, cerr = compile(src, "=ObsidianUI")
+if not fn and compile ~= load then
+    fn, cerr = load(src)
+end
+if not fn then
+    warn("[loader] 编译失败: " .. tostring(cerr))
+    return
+end
+
+-- ---------- 3) 执行 ----------
+-- 不强行 setfenv：这段混淆脚本自身会做 getfenv/getmetatable 环境校验，
+-- 换环境反而可能触发它拒绝运行。直接在当前全局环境跑。
+local ok, runerr = pcall(fn)
+if not ok then
+    warn("[loader] 运行出错: " .. tostring(runerr))
+else
+    print("[loader] 已执行完成")
+end
+
      end
  })
  Window:SelectTab(1)
