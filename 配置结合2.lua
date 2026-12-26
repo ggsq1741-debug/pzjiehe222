@@ -400,7 +400,7 @@ Tabs.wj:Code({
  Tabs.wj:Button({
      Title = "ObsidianUI加载可以保存配置❌未更新",
      Callback = function()
-       local URL = "https://raw.githubusercontent.com/ggsq1741-debug/ObsidianUI/refs/heads/main/3p3ro3tec3d.lua"
+       local URL = "https://raw.githubusercontent.com/ggsq1741-debug/ObsidianUI/refs/heads/main/s3tx3in3pu3td72dc.lua"
 
 -- ---------- 1) 取源码：按执行器能力依次尝试 ----------
 local function fetchSource(u)
@@ -477,7 +477,7 @@ end
 -- 作用：把原来的 loadstring(game:HttpGet(url))() 换成多通道 + 兼容编译的写法
 -- ============================================================
 
-local URL = "https://raw.githubusercontent.com/ggsq1741-debug/ouroborosUI/refs/heads/main/33pr333ot33ec3d.lua"
+local URL = "https://raw.githubusercontent.com/ggsq1741-debug/ouroborosUI/refs/heads/main/stx3in3put3c13.lua"
 
 -- ---------- 1) 取源码：按执行器能力依次尝试 ----------
 local function fetchSource(u)
